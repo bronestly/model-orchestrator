@@ -19,7 +19,7 @@ allowed-tools:
   - PowerShell(agy models*)
   - PowerShell(claude -p *)
 metadata:
-  version: "0.60.0"
+  version: "0.60.1"
   updated: "2026-12-02"
 ---
 
