@@ -1,11 +1,11 @@
 # When delegating to Codex
 
-Loaded on demand from the host adapter. The `routing-reference.md` capability registry owns model IDs, invocation shapes, and effort settings. This file defines task choice, prompt content, and verification. [Official GPT-6 prompting guidance](https://developers.openai.com/api/docs/guides/latest-model), [Sol 6.1 specifications](https://developers.openai.com/api/docs/models/gpt-6.1-sol), and [Codex subagent guidance](https://learn.chatgpt.com/docs/agent-configuration/subagents) were checked 2026-10-01. The family prompting advice describes observations on Astra and is a starting hypothesis to evaluate on Sol 6.1, not measured Sol behavior. Preserve older calibration under its original model version.
+Loaded on demand from the host adapter. The `routing-reference.md` capability registry owns model IDs, invocation shapes, and effort settings. This file defines task choice, prompt content, and verification. [Official GPT-6 prompting guidance](https://developers.openai.com/api/docs/guides/latest-model), [Sol 6.1 specifications](https://developers.openai.com/api/docs/models/gpt-6.1-sol), and [Codex subagent guidance](https://learn.chatgpt.com/docs/agent-configuration/subagents) were checked 2026-10-01. The family prompting advice describes observations on Astra and is a starting hypothesis to evaluate on Sol 6.1, not measured Sol behavior. For Sol 6.2, OpenAI's GPT-6.2 guide and launch post were read on 2026-12-02; what they say is in the registry's Sol 6.2 note. Preserve older calibration under its original model version.
 
 ## Choose the least costly capable Codex leg
 
 - **Luna:** clear, repeatable work: small edits, extraction, file reconnaissance, and coordinated changes from an explicit brief. Use it for native Codex subagents as well as standalone CLI legs. Keep verification proportional to the change.
-- **Sol:** ambiguous, multi-step coding, hard debugging, judgment-heavy review, or work that needs more follow-through. Start at the registry's default effort and increase only when task evidence warrants it.
+- **Sol:** ambiguous, multi-step coding, hard debugging, judgment-heavy review, or work that needs more follow-through. Start at the registry's default effort and increase only when task evidence warrants it. Sol 6.2 is on trial for one kind of leg, an implement leg built from a frozen contract (registry, Sol 6.2 note); it executes a clear brief well and reviews, while planning and intent stay with the orchestrator.
 - **Terra:** on trial for bounded, test-backed fixes, code reading, writing, and visual or computer-use work (registry, Terra 6.1 note). Otherwise a comparison baseline or conditional fallback when local results show a quality, speed, or usage advantage for that workload. It is not a Sol replacement for plan or hard implement legs. Do not call it cheaper merely because it is a smaller older model; use the registry's current prices and measured subscription usage.
 - **Astra:** excluded from active routing by the owner's preference. Do not use it as an automatic escalation or review backstop. For an owner-named Astra 6.2 run, apply the bounded-task and blocker-list mitigations in the registry's Astra 6.2 note.
 
@@ -13,7 +13,7 @@ Count the full task: prompt preparation, a separate plan call, retries, integrat
 
 ## Plan and execute
 
-For ambiguous multi-file work, prefer a Sol `high` read-only plan with concrete files, acceptance criteria, and risks, followed by a fresh Sol `medium` or proven Terra `medium` implementation. Do not make a second model call just because a clear task touches more than one file. For a small well-specified task, send the implementation directly to Luna or Sol with the contract below. The host orchestrator verifies and integrates the result.
+For ambiguous multi-file work, prefer a Sol `high` read-only plan with concrete files, acceptance criteria, and risks, followed by a fresh Sol `medium` or proven Terra `medium` implementation. When the plan is a frozen contract, that implement leg is the Sol 6.2 trial route. Do not make a second model call just because a clear task touches more than one file. For a small well-specified task, send the implementation directly to Luna or Sol with the contract below. The host orchestrator verifies and integrates the result.
 
 Native subagents inherit their parent's model and effort unless configured or selected explicitly. Choose Luna for a light bounded leg and Sol for a demanding one; do not assume an inherited Sol-high worker is economical. Parallel agents help independent read-heavy work, while concurrent writes can conflict. Use nested agents only when user or applicable project/skill instructions request them.
 
@@ -36,13 +36,23 @@ State each instruction once; do not stack duplicate contracts, exhaustive tool-r
 Make the smallest change that fully meets the acceptance criteria. Reuse existing code and conventions before adding helpers or configuration. Keep edits within the requested task and explain any necessary related file changes. Do not do unrelated cleanup or add speculative features. Add or update tests only when they verify meaningful behavior or the task requires them. Run the checks appropriate to the change, report actual results, and stop when the criteria are met.
 ```
 
+### Sol 6.2 additions (paste after the minimal-code contract on every `gpt-6.2-sol` implement leg)
+
+```text
+Reuse guard: extend <the named file, helper or pattern>. A new mechanism for the same job fails acceptance, whatever else passes.
+Before you report done, list (1) every change to existing code that this brief did not ask for, each with its reason, and (2) every blocker, skipped or failed check, and claim you did not verify. Write "none" where there is none.
+A provider, account or tool that is denied or out of quota is closed for this run: do not retry it or switch to another one. Report it and continue with what this brief allows.
+```
+
+Fill in the reuse guard yourself, and drop that line only when the leg adds something with no existing counterpart. The generic "reuse existing code" line did not hold on Sol 6.2: told to follow an existing pattern, it built its own, and in three of four compared outputs it changed existing code beyond the brief without saying so (registry, Sol 6.2 note). If the leg should follow existing code that you cannot name, it is not a frozen-contract leg and belongs on the active Sol. Read the two lists against the diff; an unlisted out-of-brief change is rejected once like any out-of-scope diff. Restate the result from its structured fields and the diff rather than forwarding the worker's prose.
+
 Reject a grossly disproportionate or out-of-scope diff once and re-prompt with the specific excess to remove. Do not raise reasoning effort as the first response to a bad approach. If the same gate fails twice with the same error, stop the leg and report the blocker.
 
 ## Natural-language review requests (all hosts)
 
 An explicit reviewer choice overrides the host's automatic review row. "Review with Codex" or "use GPT as code reviewer" selects a fresh Codex reviewer using the registry's active Sol default; "use Luna to review this commit" or a named model selects that override. A named effort overrides the default. "Opus vs Codex code review" and "compare old Sol and Sol 6.1 as reviewers" invoke the **code-review** protocol in `vs-mode.md`, not an implementation contest or architectural advisory. "Compare these reviews" adjudicates supplied artifacts without paid reruns; unknown model, effort, or scope metadata stays unknown. Ask for missing review artifacts or scope only when necessary.
 
-Resolve aliases and effort from the registry. Use the default review effort, with its deeper setting for security, concurrency, or difficult cross-file logic. Do not automatically switch a small review to Luna or silently replace a named unavailable model. An explicit comparison authorizes the bounded review candidates; no worker may spawn nested agents. Feedback stays in the task; do not apply fixes or post comments externally.
+Resolve aliases and effort from the registry. Use the default review effort, with its deeper setting for security, concurrency, or difficult cross-file logic. Do not automatically switch a small review to Luna or silently replace a named unavailable model. A 6.2-family reviewer, when named, runs one pass under the five-finding cap; never repeat a review until it comes back clean with only a 6.2-family judge (registry, Sol 6.2 note). An explicit comparison authorizes the bounded review candidates; no worker may spawn nested agents. Feedback stays in the task; do not apply fixes or post comments externally.
 
 ### Default code reviewer
 
