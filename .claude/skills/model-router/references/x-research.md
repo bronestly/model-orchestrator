@@ -39,6 +39,7 @@ Fast-moving-topic rule: X-first for the *discourse*, then corroborate every fact
 6. **Required output structure:** snapshot → evidence (quote·handle·date·prevalence) → competing narratives → confidence & gaps ("what we did NOT find" is signal).
 7. **Stop condition:** max tool rounds, then report with gaps rather than inventing.
 8. **The headless harness note** from `routing-reference.md` "Known route failures" (final message = complete report; check via `--output-format json`).
+9. **For named people, read the timeline, not a keyword search.** Ask for each pinned person's posts in the window with `from:<handle>` and no model keyword, and pick the relevant ones from what comes back. People describe their setup without naming the model in the same post: on 2026-12-02 a keyword sweep found nothing from one pinned practitioner, and a timeline pass over the same window found his whole model stack. Have the leg confirm that each handle returns posts at all, because a renamed handle returns nothing and looks like silence.
 
 ## Applying the effort ladder to research depth
 

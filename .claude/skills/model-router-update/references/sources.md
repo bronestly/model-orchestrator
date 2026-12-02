@@ -30,11 +30,11 @@ The server and desktop client ship together, so compare `t3 --version` with the 
 
 ## X sweep handles
 
-Pin these with `from:`, then add a critics pass and a low-engagement practitioner pass, because viral posts alone skew positive.
+Pin these with `from:`, then add a critics pass and a low-engagement practitioner pass, because viral posts alone skew positive. Read each practitioner's timeline in the window without a model keyword (`x-research.md`, checklist item 9).
 
-- **Practitioners:** t3dotgg (Theo), simonw, mitsuhiko, swyx, steipete, kentcdodds, levelsio, mattpocockuk.
+- **Practitioners:** theo (Theo), davis7 (Ben Davis), simonw, mitsuhiko, swyx, steipete, kentcdodds, levelsio, mattpocockuk.
 - **Benchmarks:** ArtificialAnlys.
 - **Vendors:** OpenAIDevs, embirico, thsottiaux; AnthropicAI, ClaudeDevs; xai; GoogleDeepMind, antigravity.
-- **T3:** t3dotgg, juliusmarminge.
+- **T3:** theo, jullerino (Julius).
 
-Add a handle when it keeps producing first-hand reports, and drop one that stops.
+Add a handle when it keeps producing first-hand reports, and drop one that stops. Check a handle that returns nothing before dropping it: `t3dotgg` and `juliusmarminge` returned no posts on 2026-12-02 because the accounts post as `theo` and `jullerino`.

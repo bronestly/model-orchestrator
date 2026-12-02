@@ -5,7 +5,7 @@ description: "Routes and executes substantial multi-model work from a Sol Codex 
 
 # Model Router — Codex Adapter
 
-Keep Codex Sol high as the primary planner, executor, verifier, and integrator. "Sol" is the registry's active Sol; a session the owner starts on Sol 6.2 is an orchestrator trial under the same high rule (registry, Sol 6.2 note), and its delegated Sol legs stay on the active Sol unless the owner names 6.2. Delegate only an independently bounded leg with a clear cost, speed, context, live-data, or independent-review advantage. Task length and file count alone do not justify delegation.
+Keep Codex Sol high as the primary planner, executor, verifier, and integrator. "Sol" is the registry's active Sol; a session the owner starts on Sol 6.2 is an orchestrator trial under the same high rule, and which delegated Sol legs run on 6.2 is decided by the registry's Sol 6.2 note, not by the session's model. Delegate only an independently bounded leg with a clear cost, speed, context, live-data, or independent-review advantage. Task length and file count alone do not justify delegation.
 
 The transcript is part of the price: cache-read burn compounds on long sessions and is worse after compactions. A leg that can be written as a fresh, self-contained prompt (the delegation contract below is the test) does not need the transcript — once the session has compacted, prefer a fresh `codex exec` leg for bounded work over continuing inline. Judgment, ambiguity resolution, and final integration stay in the main context regardless.
 
@@ -32,7 +32,7 @@ User-selected reviewers override automatic routing: “review with Codex” uses
 | Watching a video or YouTube URL | Gemini API, Hydrogen, for what is shown; plus a captions leg for what is said (trial, `gemini-api.md`) | No captions: Neon video pass (trial). No API key: captions plus a Luna extraction leg |
 | Parallel independent legs explicitly permitted by the user/environment | Native Codex subagents, explicitly selecting Luna for light work or Sol for demanding work | External CLIs or sequential main-context work |
 
-**T3 host check.** In T3 Code, read [references/t3-code.md](references/t3-code.md) before the first worker call, including a native subagent. There, external workers run through its `delegate_task` tool unless that file names a reason for a CLI. Its token-sharing compatibility rule qualifies the native route above; exposed tools alone do not establish backend support.
+**T3 host check.** In T3 Code, read [references/t3-code.md](references/t3-code.md) before the first worker call, including a native subagent. There, external workers run through its `delegate_task` tool unless that file names a reason for a CLI. Its token-sharing compatibility rule qualifies the native route above; exposed tools alone do not establish backend support. Pass an effort option on every `delegate_task` call (registry): without one the child runs at the provider's default, not yours.
 
 Before an external worker call, read [references/routing-reference.md](references/routing-reference.md) — its capability registry is the only place model IDs, invocation shapes, and effort ladders are stated. Then read only the chosen provider reference, which carries judgment and failure modes rather than command shapes:
 
@@ -76,6 +76,7 @@ For write-capable legs, first create a recoverable checkpoint and forbid destruc
 - Retry once only for a clearly transient worker failure; never retry auth, quota, tier, configuration, or malformed-output failures.
 - The advisor route is stricter: one best-effort call per advisor model, no automatic retry, and never a blocker.
 - Mark a failed route dead for the session, use the fallback for automatic routing, and mention the reroute briefly. Explicit reviewer choices stay unavailable/incomplete; never silently substitute.
+- A provider, account or tool that is denied or out of quota is closed for the run. Do not retry it, and do not switch to another account or provider unless the brief, the route's fallback or the account rule in `references/t3-code.md` names it; report it and continue with what is allowed.
 - If no external route is healthy, continue safely in the Sol main context.
 
 ## Calibration
