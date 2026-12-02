@@ -24,7 +24,7 @@ Same brief and photos on three growreports reports (505 photos), all at `medium`
 
 ### Gemini 3.8 Flash (former baseline & prompting best practice)
 
-Gemini 3.8 Flash (`gemini-3.8-flash-low|medium|high`) was the pre-pass default until 2026-11-24 and leaves Antigravity on the registry's removal date; no agy route uses it. It features native internal reasoning controlled via the effort ladder.
+Gemini 3.8 Flash (`gemini-3.8-flash-low|medium|high`) was the pre-pass default until 2026-11-24 and was removed from Antigravity on 2026-11-30 (registry); no agy route uses it. It features native internal reasoning controlled via the effort ladder.
 
 #### Prompting best practices
 
@@ -70,7 +70,7 @@ These were hypotheses for 3.8. Citation drift is now confirmed on 3.8 (see the t
 
 ## When to route here
 
-Lead sweeps have no measured agy model left: Argon was removed on 2026-11-25 and 3.8 Flash leaves Antigravity on 2026-11-30. Hydrogen `medium` is the unmeasured option.
+Lead sweeps have no measured agy model left: Argon was removed on 2026-11-25 and 3.8 Flash was removed from Antigravity on 2026-11-30. Hydrogen `medium` is the unmeasured option.
 
 | Optional extra lead source (never first) | Do NOT send here |
 |---|---|
