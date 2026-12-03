@@ -43,7 +43,8 @@ Read [references/sources.md](references/sources.md) for where each provider publ
 
 - **CLI or T3 release:** read the changelog for the whole range and keep only items that touch the registry's facts. Most releases have none, which is a valid result.
 - **New model:** the provider's own model page, release notes, and a smoke call on the registry's shape, confirming the served model from provider logs. Then run the X sweep below.
-- **Missing model:** confirm with a direct call that fails or a primary retirement notice. A model missing from one list for one day is not retired.
+- **Missing model:** confirm with a direct call that fails on both the CLI and T3, or a primary retirement notice. A model missing from one list for one day is not retired.
+- **Availability comes from the CLI and T3 together.** The probe merges the CLI's list with the catalogs of every enabled T3 instance of that provider, because the CLI login on this device can be a lower plan tier than an account T3 serves. A model either one lists is available; `missing_models` means missing from both. Before calling a model retired, smoke-test it through T3 (a delegated task with that model on the account that lists it), not only the CLI. `t3_only_models` is informational: models only T3 offers here. It needs no edit, and its CLI routes on this device will fail.
 - **`t3_catalog_gaps`:** a model the CLI lists and T3 does not. Check the T3 route table and correct it; CLI routes still work. Once the registry documents a gap, add it to `known_t3_gaps` in `scripts/probe-config.json`.
 - **`t3_gaps_recovered`:** T3 lists a known-gap model again. Restore its T3 route and remove it from `known_t3_gaps`.
 
