@@ -76,14 +76,35 @@ def registry_models(repo):
     return models
 
 
-def t3_cache(name):
-    path = T3_CACHES / f"{name}.json"
+def t3_cache(driver):
+    """Union of the model catalogs of every enabled T3 instance of a driver.
+
+    T3 keeps one cache per account instance (`caches/<instanceId>.json`), and a
+    paid account can serve models a lower-tier CLI login does not list.
+    Instance ids come from `userdata/settings.json` `providerInstances`; the
+    enabled rule mirrors T3's (`entry.enabled` defaults to true).
+    """
     try:
-        cache = json.loads(path.read_text())
-        return {"version": cache.get("version"), "slugs": {model["slug"] for model in cache["models"]}}
-    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
-        errors.append(f"T3 catalog {path}: {exc!r}")
+        instances = json.loads((T3_CACHES.parent / "userdata/settings.json").read_text())["providerInstances"]
+        names = [
+            name
+            for name, entry in instances.items()
+            if isinstance(entry, dict) and entry.get("driver") == driver and entry.get("enabled") is not False
+        ]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        names = [driver]
+    slugs, versions = set(), []
+    for name in names:
+        path = T3_CACHES / f"{name}.json"
+        try:
+            cache = json.loads(path.read_text())
+            slugs |= {model["slug"] for model in cache["models"]}
+            versions.append(cache.get("version"))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            errors.append(f"T3 catalog {path}: {exc!r}")
+    if not versions:
         return None
+    return {"version": versions[0], "slugs": slugs}
 
 
 def parsed(label, parse, output):
@@ -180,34 +201,48 @@ def record(report_path):
 
 
 def model_diff(registry, live, config):
-    new_models, missing_models, t3_gaps, t3_recovered = {}, {}, {}, {}
+    """A model counts as available when the CLI or T3 lists it.
+
+    The CLI list follows the account's plan, so a lower-tier CLI login can hide
+    models that T3 still serves through another account. Missing means missing
+    from both; `cli_gaps` names what only T3 offers.
+    """
+    new_models, missing_models, t3_gaps, t3_recovered, cli_gaps = {}, {}, {}, {}, {}
     for provider, (prefix, mixed) in PROVIDERS.items():
-        if provider not in live:
+        catalog = t3_cache(T3_CATALOGS[provider])
+        cli = live.get(provider)
+        if cli is None and catalog is None:
             errors.append(f"no live model list for {provider}")
             continue
+        t3 = catalog["slugs"] if catalog else set()
+        available = (cli or set()) | t3
+
+        def relevant(models):
+            return {
+                model
+                for model in models
+                if (model.startswith(prefix) or not mixed) and not ignored(model, config["ignore_live"])
+            }
+
         routed = {model for model in registry if model.startswith(prefix)}
-        relevant = {
-            model
-            for model in live[provider]
-            if (model.startswith(prefix) or not mixed) and not ignored(model, config["ignore_live"])
-        }
-        new_models[provider] = sorted(relevant - routed)
+        new_models[provider] = sorted(relevant(available) - routed)
         missing_models[provider] = sorted(
             model
-            for model in routed - live[provider]
+            for model in routed - available
             if not ignored(model, config["ignore_registry"])
         )
-        catalog = t3_cache(T3_CATALOGS[provider])
-        if catalog is not None:
+        if cli is not None and catalog is not None:
             t3_gaps[provider] = sorted(
                 model
-                for model in relevant - catalog["slugs"]
+                for model in relevant(cli) - t3
                 if not ignored(model, config["known_t3_gaps"])
             )
+            cli_gaps[provider] = sorted(relevant(t3) - cli)
+        if catalog is not None:
             t3_recovered[provider] = sorted(
-                model for model in catalog["slugs"] if ignored(model, config["known_t3_gaps"])
+                model for model in t3 if ignored(model, config["known_t3_gaps"])
             )
-    return new_models, missing_models, t3_gaps, t3_recovered
+    return new_models, missing_models, t3_gaps, t3_recovered, cli_gaps
 
 
 def main():
@@ -233,7 +268,7 @@ def main():
         for name, value in upstream.items()
         if value and value != reviewed.get(name)
     }
-    new_models, missing_models, t3_gaps, t3_recovered = model_diff(
+    new_models, missing_models, t3_gaps, t3_recovered, cli_gaps = model_diff(
         registry_models(repo), live_models(), config
     )
     installed = installed_versions()
@@ -258,6 +293,8 @@ def main():
         "missing_models": {key: value for key, value in missing_models.items() if value},
         "t3_catalog_gaps": {key: value for key, value in t3_gaps.items() if value},
         "t3_gaps_recovered": {key: value for key, value in t3_recovered.items() if value},
+        # Served by T3 but hidden from this device's CLI login (plan tier); informational.
+        "t3_only_models": {key: value for key, value in cli_gaps.items() if value},
         "notices": notices,
         "errors": errors,
     }
