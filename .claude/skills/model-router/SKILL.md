@@ -19,8 +19,8 @@ allowed-tools:
   - PowerShell(agy models*)
   - PowerShell(claude -p *)
 metadata:
-  version: "0.60.5"
-  updated: "2026-12-16"
+  version: "0.60.6"
+  updated: "2026-12-21"
 ---
 
 # Model Router — Claude Adapter
