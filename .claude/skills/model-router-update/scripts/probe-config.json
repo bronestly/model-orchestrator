@@ -14,7 +14,8 @@
   "known_t3_gaps": [
     "gemini-3.8-flash-*",
     "gemini-4-hydrogen-*",
-    "gemini-4-neon-*"
+    "gemini-4-neon-*",
+    "gemini-helium-*"
   ],
   "ignore_registry": [
     "grok-4.7-build",
@@ -23,6 +24,9 @@
     "gemini-4-hydrogen",
     "gemini-4-carbon",
     "gemini-3.8-flash",
+    "gemini-3.8-flash-*",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
     "gemini-4-neon"
   ]
 }

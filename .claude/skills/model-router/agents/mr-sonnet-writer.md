@@ -1,7 +1,7 @@
 ---
 name: mr-sonnet-writer
 description: model-router native write leg (standard implementation, tests, docs, writing). Launched by the model-router orchestrator with a self-contained assignment; pass effort per launch from the registry ladder.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 tools: Read, Edit, Write, Bash, Grep, Glob
 ---
 

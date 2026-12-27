@@ -70,7 +70,7 @@ These were hypotheses for 3.8. Citation drift is now confirmed on 3.8 (see the t
 
 ## When to route here
 
-Lead sweeps have no measured agy model left: Argon was removed on 2026-11-25 and 3.8 Flash was removed from Antigravity on 2026-11-30. Hydrogen `medium` is the unmeasured option.
+Lead sweeps have no measured agy model left: Argon was removed on 2026-11-25 and 3.8 Flash was removed from Antigravity on 2026-11-30. Hydrogen `medium` is the unmeasured option; Helium `medium` is a trial alternative with a higher reported hallucination rate (registry, Helium note).
 
 | Optional extra lead source (never first) | Do NOT send here |
 |---|---|

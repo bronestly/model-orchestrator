@@ -4,7 +4,7 @@ Loaded on demand. **Trial, owner-approved 2026-11-14, with no local event yet.**
 
 ## Trigger
 
-A Claude leg (Fable 5.2, Opus 5.5, or Sonnet) refuses, or is silently moved to an older model by a safeguard (check the session log, `claude-delegation.md`), on work that is all of:
+A Claude leg (Fable 5.2, Opus 5.6, or Sonnet) refuses, or is silently moved to an older model by a safeguard (check the session log, `claude-delegation.md`), on work that is all of:
 
 - defensive or authorized: the owner's own systems and code, an incident, a vulnerability report sent to the owner, a CTF, or an engagement the owner states they hold;
 - something the orchestrator itself judges legitimate. If the orchestrator would not do the task for its own reasons, there is no fallback: stop and say why.
@@ -15,7 +15,7 @@ A refusal on anything else is a result, not a route failure. Report it.
 
 1. Tell the user which model refused or was downgraded, and on what.
 2. Launch in one response, with the same self-contained brief:
-   - a fresh Opus 5.5 native subagent;
+   - a fresh Opus 5.6 native subagent;
    - Codex Sol, read-only, at the registry's effort for security review;
    - optionally Grok 4.7.
 3. The brief states the real authorization context plainly and nothing else changes. Never reword a task to hide what it is, split it to slip past a filter, or add role-play framing. A model that refuses the honest brief has refused.
